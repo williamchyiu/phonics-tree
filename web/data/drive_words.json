@@ -1,0 +1,242 @@
+{
+  "sessionCount": 10,
+  "totalWords": 152,
+  "sessionsByPrompt": {
+    "aincage": {
+      "sessionNumber": 1,
+      "sessionFolder": "session_01",
+      "promptAudioName": "aincage",
+      "words": [
+        "blaze",
+        "brave",
+        "crate",
+        "frame",
+        "gave",
+        "glade",
+        "grade",
+        "haste",
+        "plane",
+        "quake",
+        "rage",
+        "shame",
+        "skate",
+        "slave",
+        "snake",
+        "trade"
+      ]
+    },
+    "ainbat": {
+      "sessionNumber": 2,
+      "sessionFolder": "session_02",
+      "promptAudioName": "ainbat",
+      "words": [
+        "black",
+        "brag",
+        "brat",
+        "cap",
+        "crab",
+        "drag",
+        "fast",
+        "flat",
+        "glad",
+        "had",
+        "lad",
+        "rag",
+        "sad",
+        "shack",
+        "span",
+        "wag"
+      ]
+    },
+    "aiinstain": {
+      "sessionNumber": 3,
+      "sessionFolder": "session_03",
+      "promptAudioName": "aiinstain",
+      "words": [
+        "aim",
+        "braid",
+        "brain",
+        "claim",
+        "drain",
+        "fail",
+        "frail",
+        "grain",
+        "main",
+        "paint",
+        "plain",
+        "praise",
+        "rail",
+        "snail",
+        "trail",
+        "wait"
+      ]
+    },
+    "arincar": {
+      "sessionNumber": 4,
+      "sessionFolder": "session_04",
+      "promptAudioName": "arincar",
+      "words": [
+        "arm",
+        "bar",
+        "bark",
+        "barn",
+        "cart",
+        "charm",
+        "dark",
+        "darn",
+        "far",
+        "harm",
+        "jar",
+        "park",
+        "party",
+        "shark",
+        "smart",
+        "star"
+      ]
+    },
+    "auinsauce": {
+      "sessionNumber": 5,
+      "sessionFolder": "session_05",
+      "promptAudioName": "auinsauce",
+      "words": [
+        "cause",
+        "daub",
+        "gauze",
+        "haul",
+        "haunch",
+        "launch",
+        "maul",
+        "pause"
+      ]
+    },
+    "awinpaw": {
+      "sessionNumber": 6,
+      "sessionFolder": "session_06",
+      "promptAudioName": "awinpaw",
+      "words": [
+        "caw",
+        "claw",
+        "crawl",
+        "dawn",
+        "draw",
+        "drawn",
+        "fawn",
+        "hawk",
+        "jaw",
+        "law",
+        "paw",
+        "prawn",
+        "raw",
+        "saw",
+        "straw",
+        "yawn"
+      ]
+    },
+    "ayinbay": {
+      "sessionNumber": 7,
+      "sessionFolder": "session_07",
+      "promptAudioName": "ayinbay",
+      "words": [
+        "bray",
+        "clay",
+        "day",
+        "fray",
+        "gay",
+        "hay",
+        "lay",
+        "may",
+        "pay",
+        "play",
+        "ray",
+        "say",
+        "stay",
+        "stray",
+        "sway",
+        "tray"
+      ]
+    },
+    "binbed": {
+      "sessionNumber": 8,
+      "sessionFolder": "session_08",
+      "promptAudioName": "binbed",
+      "words": [
+        "back",
+        "bag",
+        "band",
+        "bang",
+        "bank",
+        "beat",
+        "beg",
+        "bell",
+        "bent",
+        "best",
+        "body",
+        "boss",
+        "box",
+        "bud",
+        "bug",
+        "bun"
+      ]
+    },
+    "blinblanket": {
+      "sessionNumber": 9,
+      "sessionFolder": "session_09",
+      "promptAudioName": "blinblanket",
+      "words": [
+        "black",
+        "blade",
+        "bland",
+        "blank",
+        "blast",
+        "bleat",
+        "bleed",
+        "bleep",
+        "blend",
+        "bless",
+        "bliss",
+        "bloom",
+        "blow",
+        "bluff",
+        "blunt",
+        "blush"
+      ]
+    },
+    "brinbread": {
+      "sessionNumber": 10,
+      "sessionFolder": "session_10",
+      "promptAudioName": "brinbread",
+      "words": [
+        "brag",
+        "braid",
+        "brain",
+        "brake",
+        "branch",
+        "brass",
+        "brave",
+        "breeze",
+        "brew",
+        "bribe",
+        "bridge",
+        "brim",
+        "brisk",
+        "broom",
+        "brown",
+        "brute"
+      ]
+    }
+  },
+  "localVideos": [
+    "bat_en_angle1.webm",
+    "bat_en_angle2.webm",
+    "bat_us_angle1.webm",
+    "bat_us_angle2.webm",
+    "cage_en_angle1.webm",
+    "cage_en_angle2.webm",
+    "cage_us_angle1.webm",
+    "cage_us_angle2.webm",
+    "stain_en_angle1.webm",
+    "stain_en_angle2.webm",
+    "stain_us_angle1.webm",
+    "stain_us_angle2.webm"
+  ]
+}

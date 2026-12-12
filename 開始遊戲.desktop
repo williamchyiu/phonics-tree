@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=開始遊戲 (Phonics Tree)
+Comment=一鍵啟動 Phonics Tree 並開啟 Chrome 遊玩
+Exec=/home/william/.gemini/antigravity/scratch/english-phonics-app/start.sh
+Path=/home/william/.gemini/antigravity/scratch/english-phonics-app
+Icon=applications-games
+Terminal=true
+Categories=Education;Game;

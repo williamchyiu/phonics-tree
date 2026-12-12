@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phonics Tree · 92 拼寫目標自然發音學習</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand" id="btnHome" role="button" tabindex="0" title="回到音素樹">
+        <span class="brand-logo">🌳</span>
+        <div>
+          <div class="brand-title">Phonics Tree</div>
+          <div class="brand-sub">92 拼寫目標 · 10 色交錯路線</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <!-- Daily 3-sound rhythm indicator -->
+        <div class="daily-pill" id="dailyPill" title="每日節奏：一天完成 3 個音">
+          <span class="daily-label">今日進度</span>
+          <div class="daily-dots" id="dailyDots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <span class="daily-count" id="dailyCountText">0 / 3</span>
+        </div>
+
+        <!-- UK / US Accent Toggle -->
+        <div class="accent-switch" role="group" aria-label="英式或美式發音切換">
+          <button id="btnUK" class="accent-btn active" data-accent="uk">🇬🇧 英式 UK</button>
+          <button id="btnUS" class="accent-btn" data-accent="us">🇺🇸 美式 US</button>
+        </div>
+
+        <!-- Unlock All (Demo/Test Mode) -->
+        <label class="unlock-toggle" title="測試模式：解鎖全部 92 課">
+          <input type="checkbox" id="toggleUnlockAll" />
+          <span>全解鎖</span>
+        </label>
+
+        <button id="btnTutorial" class="icon-btn" title="教學說明">?</button>
+      </div>
+    </header>
+
+    <!-- Main Scene Container -->
+    <main class="main-container">
+      <!-- SCENE 1: Welcome / Tutorial Modal Overlay -->
+      <section id="sceneIntro" class="scene-overlay hidden">
+        <div class="intro-card">
+          <div class="intro-badge">歡迎來到 Phonics Tree</div>
+          <h1>不是死背 44 個音標，<br/>而是掌握 92 個拼寫目標</h1>
+          <p class="intro-desc">
+            每一課都用一個「提示詞」把讀音釘死，例如 <strong>a in cage</strong> 與 <strong>a in bat</strong>。
+            10 個顏色組交錯編排母音、子音與子音串，每天只要輕鬆完成 <strong>3 個音</strong>！
+          </p>
+
+          <div class="intro-steps">
+            <div class="intro-step">
+              <span class="step-num">1</span>
+              <div>
+                <strong>點選音素樹節點</strong>
+                <p>綠色發光標示的是已預載真實嘴型影片的示範課（<code>a cage</code>、<code>a bat</code>、<code>ai stain</code>）。</p>
+              </div>
+            </div>
+            <div class="intro-step">
+              <span class="step-num">2</span>
+              <div>
+                <strong>看嘴型 ＋ 拆合練習 ＋ 錄音回放</strong>
+                <p>支援雙角度 WebM 嘴型影片、單字拆開／合上音效、前 3 字自動念，以及麥克風即時錄音回放。</p>
+              </div>
+            </div>
+            <div class="intro-step">
+              <span class="step-num">3</span>
+              <div>
+                <strong>標記待加強單字</strong>
+                <p>還沒學會的字會自動收進 <code>unknownWords</code>，隨時回來針對複習。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="intro-actions">
+            <button id="btnStartApp" class="btn-primary btn-lg">開始探索音素樹 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: TreeOptimised (Phoneme Tree) -->
+      <section id="sceneTree" class="scene active">
+        <div class="tree-header">
+          <div class="tree-stats">
+            <div class="stat-chip">
+              <span class="stat-num" id="statCompleted">0</span>
+              <span class="stat-label">/ 92 課完成</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num" id="statUnknown">0</span>
+              <span class="stat-label">待複習單字</span>
+            </div>
+          </div>
+
+          <div class="tree-filters" id="groupFilters">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="demo-banner" id="demoBanner">
+          <span>🎬 <strong>已預載真實嘴型影片：</strong></span>
+          <button class="demo-chip" data-lesson="a_cage">a in cage（組 6）</button>
+          <button class="demo-chip" data-lesson="a_bat">a in bat（組 5）</button>
+          <button class="demo-chip" data-lesson="ai_stain">ai in stain（組 6）</button>
+          <span class="demo-hint">其餘 89 課同樣可點擊體驗完整互動與發音！</span>
+        </div>
+
+        <!-- Organic Phoneme Tree Board -->
+        <div class="tree-board" id="treeBoard">
+          <!-- Color group branches rendered by JS -->
+        </div>
+      </section>
+
+      <!-- SCENE 3: Learning View -->
+      <section id="sceneLearning" class="scene hidden">
+        <div class="learning-topbar">
+          <button id="btnBackToTree" class="btn-ghost">← 返回音素樹</button>
+          <div class="lesson-meta">
+            <span class="group-pill" id="learnGroupPill">組 6</span>
+            <span class="session-pill" id="learnSessionPill">session_01</span>
+            <span class="mastery-pill" id="learnMasteryPill">認識值 0%</span>
+          </div>
+          <div class="learning-mode-tabs">
+            <button class="tab-btn active" id="tabStagePrompt">1. 提示詞與嘴型</button>
+            <button class="tab-btn" id="tabStagePractice">2. 單字拆合練習</button>
+          </div>
+        </div>
+
+        <!-- Stage A: Prompt Keyword + Lip-Sync Video + Hand/Head/Mouth/Move -->
+        <div id="stagePrompt" class="learning-stage">
+          <div class="prompt-grid">
+            <!-- Left: Prompt Keyword Card -->
+            <div class="card prompt-card">
+              <div class="card-kicker">目標拼寫與提示詞</div>
+              <div class="prompt-spelling-badge" id="promptSpellingBadge">a</div>
+              <div class="prompt-keyword-display" id="promptKeywordDisplay">
+                c<span class="hl">a</span>ge
+              </div>
+              <div class="prompt-audio-meta" id="promptAudioMeta">
+                檔名：<code>aincage</code> · 英式 UK
+              </div>
+              <div class="prompt-actions">
+                <button id="btnPlayPrompt" class="btn-primary">🔊 播放模範音</button>
+                <button id="btnGoPractice" class="btn-secondary">進入單字練習 →</button>
+              </div>
+            </div>
+
+            <!-- Right: Lip-Sync Video Card -->
+            <div class="card video-card">
+              <div class="video-header">
+                <div class="card-kicker">👄 嘴型示範影片（WebM）</div>
+                <div class="video-controls">
+                  <button id="btnAngle1" class="mini-btn active">正面 Angle 1</button>
+                  <button id="btnAngle2" class="mini-btn">側面 Angle 2</button>
+                  <button id="btnSlowMo" class="mini-btn" title="0.7 倍慢速播放">🐢 慢速</button>
+                </div>
+              </div>
+
+              <div class="video-stage">
+                <video id="lipVideo" playsinline controls loop muted="false"></video>
+                <div id="videoFallback" class="video-fallback hidden">
+                  <div class="fallback-mouth">👄</div>
+                  <div class="fallback-text">此課嘴型影片尚未下載至本機</div>
+                  <div class="fallback-sub" id="videoFallbackPath"></div>
+                  <button id="btnFallbackSpeak" class="btn-secondary">🔊 改聽語音示範</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hand / Head / Mouth / Move Cues -->
+          <div class="cues-section">
+            <div class="cues-tabs" role="tablist">
+              <button class="cue-pill active" data-cue="hand">✋ Hand</button>
+              <button class="cue-pill" data-cue="head">🧠 Head</button>
+              <button class="cue-pill" data-cue="mouth">👄 Mouth</button>
+              <button class="cue-pill" data-cue="move">🏃 Move</button>
+            </div>
+            <div class="cue-content" id="cueContent"></div>
+          </div>
+        </div>
+
+        <!-- Stage B: Word Expand/Contract Practice + Mic Record + UnknownWords -->
+        <div id="stagePractice" class="learning-stage hidden">
+          <div class="practice-progress-row">
+            <div class="practice-counter" id="practiceCounter">第 1 / 16 字</div>
+            <div class="auto-speak-badge" id="autoSpeakBadge">✨ 前 3 字自動念</div>
+            <div class="practice-filter-row">
+              <button id="btnReviewUnknown" class="mini-btn">
+                只複習待加強 (<span id="lessonUnknownCount">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="practiceProgressBar"></div>
+          </div>
+
+          <!-- Main Word Card -->
+          <div class="card word-practice-card">
+            <div class="word-chunks-stage" id="wordChunksStage" role="button" tabindex="0" title="點擊拆開或合上單字">
+              <!-- Chunks rendered by JS -->
+            </div>
+
+            <div class="word-action-bar">
+              <button id="btnToggleExpand" class="btn-ghost">↔ 拆開 / 合上</button>
+              <button id="btnSpeakWord" class="btn-primary">🔊 念出單字</button>
+              <button id="btnOpenMouthQuick" class="btn-ghost">👄 看嘴型</button>
+            </div>
+
+            <!-- Microphone Recording Box -->
+            <div class="mic-panel">
+              <div class="mic-left">
+                <button id="btnRecord" class="btn-mic">🎤 按住或點擊錄音</button>
+                <button id="btnPlayRecording" class="btn-secondary hidden">▶️ 回放我的聲音</button>
+              </div>
+              <div class="mic-meter-wrap">
+                <div class="mic-status" id="micStatus">點擊錄音，說出單字並回放比對</div>
+                <div class="mic-meter-track">
+                  <div class="mic-meter-fill" id="micMeterFill"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mastery Decision Buttons -->
+            <div class="word-decision-bar">
+              <button id="btnMarkUnknown" class="btn-warn">🤔 還沒學會（加入複習）</button>
+              <button id="btnMarkKnown" class="btn-success">✅ 學會了，下一個 →</button>
+            </div>
+          </div>
+
+          <!-- Word Strip Navigation -->
+          <div class="word-strip" id="wordStrip">
+            <!-- Pills rendered by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Celebration Modal -->
+    <div id="celebrationModal" class="scene-overlay hidden">
+      <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+      <div class="celebration-card">
+        <div class="celebration-emoji" id="celebrationEmoji">🎉</div>
+        <h2 id="celebrationTitle">完成本課！</h2>
+        <p id="celebrationDesc">太棒了！你又掌握了一個新的拼寫目標。</p>
+        <div class="celebration-actions">
+          <button id="btnCelebrationClose" class="btn-primary btn-lg">回到音素樹</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

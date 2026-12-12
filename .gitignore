@@ -1,0 +1,12 @@
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# Raw FSB download cache (only converted .ogg in web/assets/audio/ is needed for web)
+scripts/cache_fsb/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.swp
